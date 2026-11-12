@@ -91,11 +91,16 @@ long ipimbConfigProc(struct aSubRecord *psub)
     uint32_t trigDelay          = * ((uint32_t *) (psub->o));
     uint32_t trigPsDelay        = * ((uint32_t *) (psub->p));
     uint32_t adcDelay           = *((uint32_t *) (psub->q));
+    uint16_t configEnable       = * ((uint16_t *) (psub->s));
 
     char * ipimbName  = (char *) (psub->u);
 
-/*    if (psub->tpro) */
-        printf("\n!!! ipimbConfigProc [%s] was called for ipimb box [%s] !!!\n", psub->name, ipimbName);
+    if (!configEnable) {
+      printf("\n!!! ipimbConfigProc [%s] was skipped for ipimb box [%s] !!!\n", psub->name, ipimbName);
+      return 0;
+    }
+
+    printf("\n!!! ipimbConfigProc [%s] was called for ipimb box [%s] !!!\n", psub->name, ipimbName);
 
     /* get dataType from INPA and bkgdSubtract from INPC and gain from INPE */
     if(psub->fta != DBF_ULONG || psub->noa != 1 || psub->ftb != DBF_ULONG || psub->nob != 1 || psub->ftc != DBF_ULONG || psub->noc != 1 ||
