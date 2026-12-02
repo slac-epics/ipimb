@@ -15,7 +15,7 @@
 # Define the version(s) of any other needed modules 
 # ===============================================================
 EVENT2_MODULE_VERSION       = R6.0.5
-TIMESYNC_MODULE_VERSION     = R3.0.0
+TIMESYNC_MODULE_VERSION     = R3.1.0
 TIMINGAPI_MODULE_VERSION    = R0.11
 
 # ============================================================
