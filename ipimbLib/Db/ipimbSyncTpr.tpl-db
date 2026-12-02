@@ -19,7 +19,7 @@ record(calc, "$(RECNAME):DATA_DELAY")
     field(DESC, "IPIMB Data Delay")
     field(INPA, "$(RECNAME):TRIGGER_DELAY CPP")
     field(INPB, "$(RECNAME):TrigDelay")
-    field(CALC, "(A+B*1e-9+3.3e-3)*360")
+    field(CALC, "(A+B*1e-9+4.2e-3)*360")
     field(PINI, "NO")
 }
 
