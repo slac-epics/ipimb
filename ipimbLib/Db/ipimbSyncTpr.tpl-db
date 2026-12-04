@@ -19,7 +19,7 @@ record(calc, "$(RECNAME):DATA_DELAY")
     field(DESC, "IPIMB Data Delay")
     field(INPA, "$(RECNAME):TRIGGER_DELAY CPP")
     field(INPB, "$(RECNAME):TrigDelay")
-    field(CALC, "(A+B*1e-9+3.3e-3)*360")
+    field(CALC, "(A+B*1e-9+4.2e-3)*360")
     field(PINI, "NO")
 }
 
@@ -66,6 +66,57 @@ record(calc, "$(RECNAME):TRIGGER_STATE")
   field(INPF, "$(TPR):CH$(TRIG)_GROUP CPP")
   field(INPG, "$(TPR):CH$(TRIG)_EVCODE CPP")
   field(CALC, "A==1?((B==0?C:0)+(B==1?D:0)+(B==2?E:0)+(B==3?F:0)):G")
+}
+
+record(calc, "$(RECNAME):ENABLE_CALC")
+{
+  field(INPA, "$(TPR):MODE CPP")
+  field(INPB, "1")
+  field(INPC, "2")
+  field(CALC, "A==0?B:C")
+}
+
+record(longout, "$(RECNAME):TRIGGER_ENABLE")
+{
+  field(DOL, "1")
+  field(FLNK, "$(RECNAME):ENABLE_FANOUT")
+}
+
+record(dfanout, "$(RECNAME):ENABLE_FANOUT")
+{
+  field(DOL,  "$(RECNAME):TRIGGER_ENABLE NPP")
+  field(OMSL, "closed_loop")
+  field(SELM, "Specified")
+  field(SELL, "$(RECNAME):ENABLE_CALC NPP")
+  field(OUTA, "$(TPR):CH$(TRIG)_SYS0_TCTL CA")
+  field(OUTB, "$(TPR):CH$(TRIG)_SYS2_TCTL CA")
+}
+
+record(calc, "$(RECNAME):RESYNC_CALC")
+{
+  field(INPA, "$(TPR):MODE CPP")
+  field(INPB, "5")
+  field(INPC, "10")
+  field(CALC, "A==0?B:C")
+}
+
+record(seq, "$(RECNAME):RESYNC")
+{
+  field(SELM, "Mask")
+  field(SELL, "$(RECNAME):RESYNC_CALC NPP")
+  field(SHFT, "0")
+  field(DOL0, "0")
+  field(LNK0, "$(TPR):CH$(TRIG)_SYS0_TCTL CA")
+  field(DLY0, "0.0")
+  field(DOL1, "0")
+  field(LNK1, "$(TPR):CH$(TRIG)_SYS2_TCTL CA")
+  field(DLY1, "0.0")
+  field(DOL2, "1")
+  field(LNK2, "$(TPR):CH$(TRIG)_SYS0_TCTL CA")
+  field(DLY2, "1.0")
+  field(DOL3, "1")
+  field(LNK3, "$(TPR):CH$(TRIG)_SYS2_TCTL CA")
+  field(DLY3, "1.0")
 }
 
 record(calc, "$(RECNAME):GEN_CALC")

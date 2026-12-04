@@ -10,7 +10,7 @@ file ipimbCH.tpl-db
 
 file ipimbALL.tpl-db
 {
-    { IOC = $(IOC), GETFIDFUNC = ipimbGetFiducial, TRIGEN = $(TPR):CH$(TRIG)_SYS0_TCTL }
+    { IOC = $(IOC), GETFIDFUNC = ipimbGetFiducial, TRIGEN = $(RECNAME):TRIGGER_ENABLE }
 }
 
 file ipimbSyncTpr.tpl-db

@@ -104,6 +104,12 @@ record(bo,"$(RECNAME):DoConfig")
     field(FLNK, "$(RECNAME):Configure")
 }
 
+record(bo,"$(RECNAME):EnableConfig")
+{
+    field(ONAM, "Yes")
+    field(ZNAM, "No")
+}
+
 record(stringout,"$(RECNAME):BoxName")
 {
     field(VAL, "$(BOX)")
@@ -266,7 +272,10 @@ record(aSub, "$(RECNAME):Configure") {
     field(INPR, "$(TRIGEN)")
     field(FTR,  "ULONG")
     field(NOR,  "1")
-
+## Config enable (stops config spamming at iocinit)
+    field(INPS, "$(RECNAME):EnableConfig")
+    field(FTS,  "USHORT")
+    field(NOS,  "1")
 # Box name
     field(INPU, "$(RECNAME):BoxName")
     field(FTU,  "STRING")
